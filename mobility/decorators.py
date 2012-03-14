@@ -18,8 +18,7 @@ def mobile_template(template):
     def decorator(f):
         @functools.wraps(f)
         def wrapper(request, *args, **kw):
-            fmt = {'mobile/': 'mobile/' if request.MOBILE else ''}
-            kw['template'] = template.format(**fmt)
+            kw['template'] = template if request.MOBILE else tempate.replace('{.*}', '')
             return f(request, *args, **kw)
         return wrapper
     return decorator
